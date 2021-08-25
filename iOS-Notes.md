@@ -7,6 +7,9 @@ Here are some important excerpts from Apple documentation located at: [link](htt
 * If you implemented your tasks using blocks, you can add your blocks to either a serial or concurrent dispatch queue. If a specific order is required, you would always add your blocks to a serial dispatch queue. If a specific order is not required, you can add the blocks to a concurrent dispatch queue or add them to several different dispatch queues, depending on your needs.
 * If you implemented your tasks using operation objects, the choice of queue is often less interesting than the configuration of your objects. To perform operation objects serially, you must configure dependencies between the related objects. Dependencies prevent one operation from executing until the objects on which it depends have finished their work.
 * **Avoid using locks:** The support provided by dispatch queues and operation queues makes locks unnecessary in most situations. Instead of using locks to protect some shared resource, designate a serial queue (or use operation object dependencies) to execute tasks in the correct order. 
-* Here is a code example for implementing a Bank ATM to prevent race conditions using different methods (`NSLock, DispatchQueue`)
-  * [code](https://github.com/dogahe/swift/blob/428a81d269f131b0bd4b73cf2cd00e33f8f1f2e0/BankATMProject/BankATMProject/ViewController.swift)
-  * Using locks has the danger of creating a deadlock condition.
+* Here is a code example for implementing a Bank ATM to prevent race condition using different methods (`NSLock, DispatchQueue`)
+  * [code]
+(https://github.com/dogahe/swift/blob/428a81d269f131b0bd4b73cf2cd00e33f8f1f2e0/BankATMProject/BankATMProject/ViewController.swift)
+  * `NSLock`: Using locks has the danger of creating a deadlock condition.
+  * Using Serial Queue: `let serialQueue = DispatchQueue(label: "Serial Queue") // custom dispatch queues are serial by default`
+  * Using Concurrent Queue with Barrier flag: `let concurrentQueue = DispatchQueue(label: "Concurrent Queue", attributes: .concurrent); concurrentQueue.async(flags: .barrier)` 
