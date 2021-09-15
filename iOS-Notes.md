@@ -16,6 +16,7 @@ Here are some important excerpts from Apple documentation located at: [link](htt
   * Using Concurrent Queue with Barrier flag: `let concurrentQueue = DispatchQueue(label: "Concurrent Queue", attributes: .concurrent); concurrentQueue.async(flags: .barrier)` 
 
 ### Memory Management Notes
+* Notes from Apple Documentation: [Document](https://docs.swift.org/swift-book/LanguageGuide/AutomaticReferenceCounting.html)
 * Reference counting applies only to instances of classes. Structures and enumerations are value types, not reference types, and aren’t stored and passed by reference.
 * To make sure that instances don’t disappear while they’re still needed, ARC tracks how many properties, constants, and variables are currently referring to each class instance. ARC will not deallocate an instance as long as at least one active reference to that instance still exists.
 * **Strong References:** To make ARC possible, whenever you assign a class instance to a property, constant, or variable, that property, constant, or variable makes a strong reference to the instance. The reference is called a “strong” reference because it keeps a firm hold on that instance, and doesn’t allow it to be deallocated for as long as that strong reference remains.
